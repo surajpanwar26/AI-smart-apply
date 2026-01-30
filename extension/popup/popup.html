@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smart Apply</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🚀</span>
+        <span class="logo-text">AI Smart Apply</span>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+    
+    <!-- Login View -->
+    <div id="loginView" class="view">
+      <div class="login-form">
+        <h2>Sign In</h2>
+        <p class="subtitle">Connect to your AI Smart Apply account</p>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        
+        <button id="loginBtn" class="btn btn-primary btn-full">
+          <span>Sign In</span>
+        </button>
+        
+        <p class="login-footer">
+          Don't have an account? <a href="#" id="openDashboard">Create one</a>
+        </p>
+      </div>
+      
+      <div id="loginError" class="error-message hidden"></div>
+    </div>
+    
+    <!-- Main View -->
+    <div id="mainView" class="view hidden">
+      <!-- Job Detection Status -->
+      <div id="jobSection" class="section">
+        <div class="section-header">
+          <h3>Current Page</h3>
+          <span id="jobStatus" class="status-badge">Scanning...</span>
+        </div>
+        
+        <div id="jobInfo" class="job-info hidden">
+          <div class="job-title" id="jobTitle">Software Engineer</div>
+          <div class="job-company" id="jobCompany">Acme Corp</div>
+          <div class="job-meta">
+            <span id="jobPlatform" class="meta-badge">Greenhouse</span>
+          </div>
+        </div>
+        
+        <div id="noJob" class="no-job">
+          <p>No job listing detected on this page</p>
+          <span class="hint">Navigate to a job application page to start</span>
+        </div>
+      </div>
+      
+      <!-- Form Detection -->
+      <div id="formSection" class="section hidden">
+        <div class="section-header">
+          <h3>Application Form</h3>
+          <span id="formStatus" class="status-badge">Detected</span>
+        </div>
+        
+        <div class="form-stats">
+          <div class="stat">
+            <span class="stat-value" id="fieldCount">0</span>
+            <span class="stat-label">Fields</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="filledCount">0</span>
+            <span class="stat-label">Filled</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" id="interventionCount">0</span>
+            <span class="stat-label">Review</span>
+          </div>
+        </div>
+        
+        <!-- Confidence Slider -->
+        <div class="confidence-control">
+          <label>
+            Confidence Threshold
+            <span id="confidenceValue">85%</span>
+          </label>
+          <input type="range" id="confidenceSlider" min="50" max="100" value="85">
+          <div class="slider-labels">
+            <span>More Auto</span>
+            <span>More Review</span>
+          </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="actions">
+          <button id="startBtn" class="btn btn-primary btn-full">
+            <span class="btn-icon">⚡</span>
+            Start Auto-Fill
+          </button>
+          
+          <button id="pauseBtn" class="btn btn-secondary btn-full hidden">
+            <span class="btn-icon">⏸</span>
+            Pause
+          </button>
+          
+          <button id="resumeBtn" class="btn btn-primary btn-full hidden">
+            <span class="btn-icon">▶</span>
+            Resume
+          </button>
+        </div>
+      </div>
+      
+      <!-- Interventions Section -->
+      <div id="interventionsSection" class="section hidden">
+        <div class="section-header">
+          <h3>Needs Review</h3>
+          <span id="interventionBadge" class="count-badge">0</span>
+        </div>
+        
+        <div id="interventionsList" class="interventions-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="quick-links">
+        <button id="openDashboardBtn" class="link-btn">
+          <span>📊</span> Dashboard
+        </button>
+        <button id="viewProfileBtn" class="link-btn">
+          <span>👤</span> Profile
+        </button>
+        <button id="viewHistoryBtn" class="link-btn">
+          <span>📜</span> History
+        </button>
+      </div>
+      
+      <!-- User Info -->
+      <div class="user-section">
+        <div class="user-info">
+          <span class="user-avatar" id="userAvatar">J</span>
+          <span class="user-email" id="userEmail">user@example.com</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+    </div>
+    
+    <!-- Settings View -->
+    <div id="settingsView" class="view hidden">
+      <div class="settings-header">
+        <button id="backBtn" class="icon-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h2>Settings</h2>
+      </div>
+      
+      <div class="settings-content">
+        <div class="setting-group">
+          <h4>API Server</h4>
+          <input type="text" id="apiUrl" placeholder="http://localhost:8000/api/v1">
+        </div>
+        
+        <div class="setting-group">
+          <h4>Default Behavior</h4>
+          <label class="toggle">
+            <input type="checkbox" id="autoDetect" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Auto-detect job listings</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="pauseOnSensitive" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Pause on sensitive fields</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="saveAnswers" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Save answers for learning</span>
+          </label>
+        </div>
+        
+        <button id="saveSettingsBtn" class="btn btn-primary btn-full">Save Settings</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

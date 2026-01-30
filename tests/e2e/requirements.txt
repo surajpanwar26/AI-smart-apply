@@ -1,0 +1,26 @@
+# E2E Testing Dependencies
+# Core Testing
+selenium>=4.15.0
+webdriver-manager>=4.0.1
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-xdist>=3.5.0  # Parallel test execution
+pytest-html>=4.1.0   # HTML reports
+pytest-timeout>=2.2.0
+
+# API Testing
+requests>=2.31.0
+httpx>=0.26.0
+
+# Browser Automation
+undetected-chromedriver>=3.5.0  # Avoid bot detection
+
+# Data Generation
+faker>=22.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+colorama>=0.4.6
+
+# Screenshots & Visual Testing
+Pillow>=10.2.0

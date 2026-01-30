@@ -1,0 +1,297 @@
+/**
+ * AI Smart Apply - Content Script Styles
+ * Styling for highlights, tooltips, and intervention UI
+ */
+
+/* Highlight styles */
+.ai-smart-apply-highlight {
+  transition: outline-color 0.3s ease-in-out !important;
+}
+
+/* Intervention tooltip */
+.ai-smart-apply-intervention {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: #333 !important;
+}
+
+.ai-smart-apply-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+  padding: 16px !important;
+  min-width: 280px !important;
+  max-width: 400px !important;
+  animation: slideIn 0.2s ease-out !important;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tooltip-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.tooltip-icon {
+  font-size: 18px !important;
+}
+
+.tooltip-title {
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  color: #FF9800 !important;
+}
+
+.tooltip-body {
+  margin-bottom: 12px !important;
+}
+
+.tooltip-label {
+  font-weight: 500 !important;
+  margin: 0 0 8px 0 !important;
+  color: #333 !important;
+}
+
+.tooltip-suggestion {
+  margin: 0 0 4px 0 !important;
+  color: #666 !important;
+  font-size: 13px !important;
+}
+
+.tooltip-suggestion strong {
+  color: #2196F3 !important;
+}
+
+.tooltip-confidence {
+  margin: 0 0 4px 0 !important;
+  color: #999 !important;
+  font-size: 12px !important;
+}
+
+.tooltip-warning {
+  margin: 8px 0 0 0 !important;
+  padding: 8px !important;
+  background: #FFF3E0 !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  color: #E65100 !important;
+}
+
+.tooltip-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.tooltip-input {
+  width: 100% !important;
+  padding: 10px 12px !important;
+  border: 1px solid #ddd !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  transition: border-color 0.2s !important;
+  box-sizing: border-box !important;
+}
+
+.tooltip-input:focus {
+  border-color: #2196F3 !important;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1) !important;
+}
+
+.tooltip-buttons {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.tooltip-btn {
+  flex: 1 !important;
+  padding: 10px 16px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.tooltip-btn-accept {
+  background: #4CAF50 !important;
+  color: white !important;
+}
+
+.tooltip-btn-accept:hover {
+  background: #43A047 !important;
+}
+
+.tooltip-btn-skip {
+  background: #f5f5f5 !important;
+  color: #666 !important;
+}
+
+.tooltip-btn-skip:hover {
+  background: #eeeeee !important;
+}
+
+.tooltip-save {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  color: #666 !important;
+  cursor: pointer !important;
+}
+
+.tooltip-save input[type="checkbox"] {
+  width: 14px !important;
+  height: 14px !important;
+  cursor: pointer !important;
+}
+
+/* Status indicator */
+.ai-smart-apply-status {
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  background: #333 !important;
+  color: white !important;
+  padding: 12px 20px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 14px !important;
+  animation: fadeIn 0.3s ease-out !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-smart-apply-status.detecting { background: #2196F3 !important; }
+.ai-smart-apply-status.filling { background: #4CAF50 !important; }
+.ai-smart-apply-status.paused { background: #FF9800 !important; }
+.ai-smart-apply-status.error { background: #f44336 !important; }
+
+.status-spinner {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-top-color: white !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Progress overlay */
+.ai-smart-apply-progress {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 3px !important;
+  background: #e0e0e0 !important;
+  z-index: 2147483645 !important;
+}
+
+.ai-smart-apply-progress-bar {
+  height: 100% !important;
+  background: linear-gradient(90deg, #2196F3, #4CAF50) !important;
+  transition: width 0.3s ease-out !important;
+}
+
+/* Field confidence indicator */
+.ai-smart-apply-confidence {
+  position: absolute !important;
+  right: -30px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  color: white !important;
+}
+
+.confidence-high { background: #4CAF50 !important; }
+.confidence-medium { background: #FF9800 !important; }
+.confidence-low { background: #f44336 !important; }
+
+/* Sensitive field warning */
+.ai-smart-apply-sensitive-badge {
+  position: absolute !important;
+  top: -8px !important;
+  right: -8px !important;
+  background: #f44336 !important;
+  color: white !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .ai-smart-apply-tooltip {
+    background: #1e1e1e !important;
+    border-color: #333 !important;
+    color: #e0e0e0 !important;
+  }
+  
+  .tooltip-header {
+    border-bottom-color: #333 !important;
+  }
+  
+  .tooltip-label {
+    color: #e0e0e0 !important;
+  }
+  
+  .tooltip-suggestion {
+    color: #aaa !important;
+  }
+  
+  .tooltip-input {
+    background: #2d2d2d !important;
+    border-color: #444 !important;
+    color: #e0e0e0 !important;
+  }
+  
+  .tooltip-btn-skip {
+    background: #333 !important;
+    color: #e0e0e0 !important;
+  }
+  
+  .tooltip-btn-skip:hover {
+    background: #444 !important;
+  }
+  
+  .tooltip-save {
+    color: #aaa !important;
+  }
+}

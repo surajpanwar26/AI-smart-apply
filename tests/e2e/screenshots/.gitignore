@@ -1,0 +1,5 @@
+# Screenshots directory
+# Test screenshots will be saved here
+
+*.png
+!.gitkeep

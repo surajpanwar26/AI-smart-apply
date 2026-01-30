@@ -1,0 +1,5 @@
+# Reports directory
+# HTML test reports will be saved here
+
+*.html
+!.gitkeep
